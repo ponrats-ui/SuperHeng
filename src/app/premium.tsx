@@ -7,6 +7,7 @@ import { Card, ModalScaffold } from '@/components/superheng';
 import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing } from '@/constants/theme';
 import { useAppTheme } from '@/hooks/use-app-theme';
+import { UpgradeContext } from '@/superwall/action';
 
 /** Requested marketing copy — kept in one place so the paywall can't drift from the spec. */
 const TITLE_TH = 'ปลดล็อกความแม่นยำขั้นสุด!';
@@ -109,17 +110,21 @@ export default function PremiumScreen() {
           </ThemedText>
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Subscribe Now"
-          onPress={handleSubscribe}
-          style={({ pressed }) => [
-            styles.subscribe,
-            { backgroundColor: colors.gold },
-            pressed && styles.pressed,
-          ]}>
-          <ThemedText style={[styles.subscribeText, { color: ON_GOLD }]}>Subscribe Now</ThemedText>
-        </Pressable>
+        <UpgradeContext.Consumer>
+          {(upgrade) => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Subscribe Now"
+              onPress={() => (upgrade ? upgrade(handleSubscribe) : handleSubscribe())}
+              style={({ pressed }) => [
+                styles.subscribe,
+                { backgroundColor: colors.gold },
+                pressed && styles.pressed,
+              ]}>
+              <ThemedText style={[styles.subscribeText, { color: ON_GOLD }]}>Subscribe Now</ThemedText>
+            </Pressable>
+          )}
+        </UpgradeContext.Consumer>
 
         {comingSoon ? (
           <View

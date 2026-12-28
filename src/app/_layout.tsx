@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { useAppTheme } from '@/hooks/use-app-theme';
+import { WallRoot } from '@/superwall/root';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -46,16 +47,18 @@ export default function RootLayout() {
     <ThemeProvider value={navigationTheme}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <AnimatedSplashOverlay />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-        }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="about" options={MODAL_SCREEN_OPTIONS} />
-        <Stack.Screen name="donate" options={MODAL_SCREEN_OPTIONS} />
-        <Stack.Screen name="premium" options={MODAL_SCREEN_OPTIONS} />
-      </Stack>
+      <WallRoot>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="about" options={MODAL_SCREEN_OPTIONS} />
+          <Stack.Screen name="donate" options={MODAL_SCREEN_OPTIONS} />
+          <Stack.Screen name="premium" options={MODAL_SCREEN_OPTIONS} />
+        </Stack>
+      </WallRoot>
     </ThemeProvider>
   );
 }
