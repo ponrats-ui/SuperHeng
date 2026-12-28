@@ -118,3 +118,8 @@ pytest>=9.1
 # NOTE: importing `stripe` costs a measured 385 ms on this machine, which is why
 # `payments.py` imports it lazily inside the functions that need it rather than at
 # module scope. See that module's docstring; `test_payments.py` asserts it.
+
+# --- Durable workflow (Temporal) ------------------------------------------
+# Used only by temporal/ (activities.py, workflows.py, worker.py, starter.py,
+# server.py, check.py). Pinned; needs Python 3.11+, installs from a wheel.
+temporalio==1.37.0; python_version >= "3.11"
